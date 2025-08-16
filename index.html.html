@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Buddy</title>
+    <!-- Inter font for clean typography -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <!-- Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Light green background */
+        }
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            max-width: 420px;
+            margin: auto;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding-bottom: 60px; /* Space for the bottom nav bar */
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch; /* For smooth scrolling on iOS */
+        }
+        .screen.active {
+            display: block;
+        }
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #e5e7eb;
+            z-index: 10;
+        }
+        .nav-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #9ca3af; /* Gray for inactive */
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .nav-icon svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 2px;
+        }
+        .nav-icon.active {
+            color: #16a34a; /* Green for active */
+        }
+        .icon-svg {
+            fill: currentColor;
+            stroke: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center">
+
+    <div class="app-container rounded-3xl">
+
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="screen active flex flex-col items-center justify-center p-8 text-center bg-white">
+            <h1 class="text-6xl font-extrabold text-[#16a34a]">🌱</h1>
+            <h2 class="text-3xl font-bold mt-6 text-gray-800">Bloom Buddy</h2>
+            <p class="mt-4 text-gray-500">Your companion for happy and healthy plants.</p>
+            <button onclick="showScreen('home-screen')" class="mt-12 bg-[#16a34a] text-white px-8 py-3 rounded-full shadow-lg hover:bg-green-700 transition-all">Get Started</button>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen pt-6 px-4 bg-gray-50">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-800">Hi, Areeba!</h1>
+                <div onclick="showScreen('profile-screen')" class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden cursor-pointer">
+                    <img src="https://placehold.co/40x40/cbd5e1/4b5563?text=AA" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Plant Cards Section -->
+            <div class="space-y-4 mb-8">
+                <h2 class="text-lg font-semibold text-gray-700">Your Plants</h2>
+                <!-- Individual Plant Card -->
+                <div onclick="showScreen('plant-profile-screen')" class="bg-white p-4 rounded-xl shadow-md flex items-center space-x-4 cursor-pointer">
+                    <img src="https://placehold.co/64x64/737373/FFFFFF?text=P1" alt="Monstera" class="w-16 h-16 rounded-lg object-cover">
+                    <div>
+                        <p class="font-semibold text-gray-800">Monstera</p>
+                        <p class="text-sm text-green-600">Needs water today!</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-md flex items-center space-x-4">
+                    <img src="https://placehold.co/64x64/737373/FFFFFF?text=P2" alt="Snake Plant" class="w-16 h-16 rounded-lg object-cover">
+                    <div>
+                        <p class="font-semibold text-gray-800">Snake Plant</p>
+                        <p class="text-sm text-gray-500">Watered 2 days ago</p>
+                    </div>
+                </div>
+                <button onclick="showScreen('add-plant-screen')" class="w-full bg-gray-200 text-gray-600 p-4 rounded-xl flex items-center justify-center space-x-2 transition-all hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-svg" viewBox="0 0 20 20"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" fill-rule="evenodd" /></svg>
+                    <span>Add New Plant</span>
+                </button>
+            </div>
+            
+            <!-- Daily Tip Section -->
+            <div class="bg-[#dcfce7] p-6 rounded-3xl shadow-md mb-8">
+                <h3 class="text-md font-semibold text-[#16a34a]">Daily Tip</h3>
+                <p class="mt-2 text-sm text-gray-700">Remember to rotate your plants weekly to ensure even light exposure and balanced growth.</p>
+            </div>
+        </div>
+
+        <!-- Plant Profile Screen -->
+        <div id="plant-profile-screen" class="screen bg-gray-50 pt-6 px-4">
+            <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-6">
+                <img src="https://placehold.co/400x400/737373/FFFFFF?text=P1+Details" alt="Monstera plant" class="w-full h-full object-cover">
+                <button onclick="showScreen('home-screen')" class="absolute top-4 left-4 bg-white p-2 rounded-full shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600 icon-svg" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" fill-rule="evenodd" /></svg>
+                </button>
+            </div>
+            <div class="p-4 bg-white rounded-2xl shadow-md">
+                <h2 class="text-2xl font-bold text-gray-800">Monstera Deliciosa</h2>
+                <p class="text-sm text-gray-500">Also known as Swiss Cheese Plant</p>
+                
+                <h3 class="text-lg font-semibold mt-6 text-gray-700">Care Schedule</h3>
+                <ul class="mt-2 text-gray-600 space-y-2">
+                    <li class="flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 icon-svg" viewBox="0 0 20 20"><path d="M2 10.5a.5.5 0 01.5-.5h15a.5.5 0 010 1h-15a.5.5 0 01-.5-.5z" /></svg>
+                        <span>Water every 7-10 days</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500 icon-svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM10 1a9 9 0 110 18 9 9 0 010-18z" /></svg>
+                        <span>Bright, indirect sunlight</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 icon-svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" fill-rule="evenodd" /></svg>
+                        <span>Feed monthly in spring/summer</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Community Screen -->
+        <div id="community-screen" class="screen bg-gray-50 pt-6 px-4">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Community</h1>
+            <div class="space-y-6">
+                <!-- Post 1 -->
+                <div class="bg-white p-4 rounded-2xl shadow-md">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden"><img src="https://placehold.co/40x40/cbd5e1/4b5563?text=AM" alt="User Avatar" class="w-full h-full object-cover"></div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Amanda M.</p>
+                            <p class="text-xs text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">My new fiddle leaf fig is finally putting out a new leaf! So exciting! ✨</p>
+                    <img src="https://placehold.co/400x200/4a7c59/FFFFFF?text=Fiddle+Leaf+Fig" alt="Plant post" class="w-full h-auto rounded-xl mt-4">
+                </div>
+                <!-- Post 2 -->
+                <div class="bg-white p-4 rounded-2xl shadow-md">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden"><img src="https://placehold.co/40x40/cbd5e1/4b5563?text=JS" alt="User Avatar" class="w-full h-full object-cover"></div>
+                        <div>
+                            <p class="font-semibold text-gray-800">John S.</p>
+                            <p class="text-xs text-gray-500">1 day ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">Anyone have tips for propagating succulents? I'm having trouble with my cuttings.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Plant Screen -->
+        <div id="add-plant-screen" class="screen bg-gray-50 pt-6 px-4">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Add New Plant</h1>
+            <div class="bg-white p-6 rounded-2xl shadow-md space-y-4">
+                <div>
+                    <label for="plant-name" class="block text-sm font-medium text-gray-700">Plant Name</label>
+                    <input type="text" id="plant-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 bg-gray-50 border">
+                </div>
+                <div>
+                    <label for="plant-species" class="block text-sm font-medium text-gray-700">Species (optional)</label>
+                    <input type="text" id="plant-species" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 bg-gray-50 border">
+                </div>
+                <div>
+                    <label for="last-watered" class="block text-sm font-medium text-gray-700">Last Watered</label>
+                    <input type="date" id="last-watered" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 bg-gray-50 border">
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button onclick="showScreen('home-screen')" class="px-4 py-2 text-gray-600 rounded-full hover:bg-gray-200 transition-all">Cancel</button>
+                    <button onclick="showScreen('home-screen')" class="bg-[#16a34a] text-white px-4 py-2 rounded-full shadow-lg hover:bg-green-700 transition-all">Save Plant</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen bg-gray-50 pt-6 px-4">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">My Profile</h1>
+            <div class="bg-white p-6 rounded-2xl shadow-md text-center">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gray-300 overflow-hidden mb-4">
+                    <img src="https://placehold.co/96x96/cbd5e1/4b5563?text=AA" alt="Profile" class="w-full h-full object-cover">
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Areeba Abid.</h2>
+                <p class="text-gray-500">Joined August 2025</p>
+                <div class="mt-6 flex justify-around">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-[#16a34a]">12</p>
+                        <p class="text-sm text-gray-500">Plants</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-[#16a34a]">8</p>
+                        <p class="text-sm text-gray-500">Badges</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-[#16a34a]">75</p>
+                        <p class="text-sm text-gray-500">Community Points</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="nav-bar">
+            <div onclick="showScreen('home-screen')" id="nav-home" class="nav-icon active">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+                <span>Home</span>
+            </div>
+            <div onclick="showScreen('community-screen')" id="nav-community" class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 20 20"><path d="M13 10a3 3 0 11-6 0 3 3 0 016 0z" /><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm-5.657 1.343a9.001 9.001 0 0112.728 0A8.966 8.966 0 0110 18a8.966 8.966 0 01-7.071-3.235zM15.485 14.515A6.985 6.985 0 0010 12c-2.736 0-5.1 1.258-6.793 3.167A6.993 6.993 0 0010 18a6.993 6.993 0 006.793-3.167z" fill-rule="evenodd" clip-rule="evenodd" /></svg>
+                <span>Community</span>
+            </div>
+            <div onclick="showScreen('add-plant-screen')" id="nav-add" class="nav-icon">
+                <div class="w-12 h-12 bg-[#16a34a] rounded-full flex items-center justify-center -mt-6 shadow-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white icon-svg" viewBox="0 0 20 20"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" fill-rule="evenodd" /></svg>
+                </div>
+                <span>Add</span>
+            </div>
+            <div onclick="showScreen('profile-screen')" id="nav-profile" class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" fill-rule="evenodd" /></svg>
+                <span>Profile</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript for screen navigation
+        const screens = document.querySelectorAll('.screen');
+        const navIcons = document.querySelectorAll('.nav-icon');
+
+        function showScreen(id) {
+            // Hide all screens
+            screens.forEach(screen => screen.classList.remove('active'));
+            // Deactivate all nav icons
+            navIcons.forEach(icon => icon.classList.remove('active'));
+
+            // Show the requested screen
+            const targetScreen = document.getElementById(id);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+
+            // Activate the corresponding nav icon (based on a simple ID match)
+            if (id === 'home-screen') {
+                document.getElementById('nav-home').classList.add('active');
+            } else if (id === 'community-screen') {
+                document.getElementById('nav-community').classList.add('active');
+            } else if (id === 'add-plant-screen') {
+                // The floating button doesn't have a direct nav item, so we'll activate 'Add' on the nav bar.
+                // Note: The original code has two nav-add icons, so I've simplified it to one.
+                const navAddButton = document.querySelector('#nav-add');
+                if (navAddButton) {
+                    navAddButton.classList.add('active');
+                }
+            } else if (id === 'profile-screen') {
+                document.getElementById('nav-profile').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
